@@ -35,13 +35,9 @@
   cycle.addEventListener('click', () => {
     const showGit = flow.dataset.active === 'coding';
     flow.dataset.active = showGit ? 'git' : 'coding';
-    for (const rule of flow.querySelectorAll('[data-rule]')) {
-      rule.setAttribute('aria-current', String(rule.dataset.rule === flow.dataset.active));
-    }
-    ruleCaption.textContent = showGit ? 'Git 交付' : '代码修改';
+    ruleCaption.textContent = showGit ? 'Git 交付 · GIT.md' : '代码修改 · CODING.md';
     cycle.setAttribute('aria-label', showGit ? '切换到代码修改路径' : '切换到 Git 交付路径');
   });
-
   cycle.disabled = false;
 
   const installBox = document.querySelector('[data-install-box]');
