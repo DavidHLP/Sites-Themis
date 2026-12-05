@@ -315,72 +315,64 @@ html[data-lab-synopsisproof=note] .synopsis-note{display:block}
 
 .c a:hover { color: var(--accent-strong); }
 
+.rule-cycle-glyph {
+  color: var(--accent-strong);
+  margin-left: .6ch;
+}
+
 .rule-flow {
-  display: grid;
-  grid-template-columns: 1fr minmax(8ch, 1.1fr) 1fr;
-  align-items: center;
-  max-width: 43rem;
   height: 8.4rem;
-  margin-inline: auto;
-  padding-inline: .25rem;
-  color: var(--ink-dim);
-  font-size: clamp(.72rem, 1.15vw, .88rem);
-  text-align: center;
+  overflow: hidden;
 }
 
-.rule-flow ul { list-style: none; }
-
-.rule-entries, .rule-targets, .rule-core { position: relative; }
-
-.rule-entries {
-  padding-right: .65ch;
-  border-right: 1px solid var(--accent-border);
+.rule-etching {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.rule-entries::after, .rule-targets::before {
-  position: absolute;
-  top: 50%;
-  width: 16%;
-  border-top: 1px solid var(--accent-border);
-  content: "";
+.etching-trace {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: .72;
+  stroke-linecap: round;
 }
 
-.rule-entries::after { left: 100%; }
-.rule-targets::before { right: 100%; }
-
-.rule-core {
-  z-index: 1;
-  margin-inline: 11%;
-  padding-block: .45em;
-  border: 1px solid var(--accent-strong);
-  background: var(--bg);
-  color: var(--accent-strong);
-  font-weight: 600;
+.etching-faint { opacity: .32; }
+.etching-ink { opacity: .67; }
+.etching-grain { opacity: .48; }
+.etching-dotted {
+  opacity: .57;
+  stroke-dasharray: .2 3.4 1.05 3.9;
 }
 
-.rule-targets {
-  padding-left: .65ch;
-  border-left: 1px solid var(--accent-border);
+.etching-moon {
+  transform-box: view-box;
+  transform-origin: 46.2% 50%;
+  transform: rotate(-5deg);
+  transition: transform .5s ease;
 }
 
-.rule-targets li::before {
-  display: inline-block;
-  width: .48em;
-  height: .48em;
-  margin-right: .55ch;
-  border: 1px solid var(--accent-border);
-  vertical-align: .12em;
-  content: "";
+.etching-light {
+  transform: translateY(-13px);
+  transition: transform .5s ease;
 }
 
-.rule-flow[data-active="coding"] [data-rule="coding"],
-.rule-flow[data-active="git"] [data-rule="git"] {
-  color: var(--accent-strong);
-  font-weight: 600;
+.etching-branch {
+  opacity: .27;
+  transition: opacity .38s ease;
 }
 
-.rule-flow[data-active="coding"] [data-rule="coding"]::before,
-.rule-flow[data-active="git"] [data-rule="git"]::before {
-  border-color: var(--accent-strong);
-  background: var(--accent-strong);
+.etching-branch .etching-main { stroke-width: 1.15; }
+
+.rule-flow[data-active="coding"] .etching-coding,
+.rule-flow[data-active="git"] .etching-git {
+  opacity: .91;
+}
+
+.rule-flow[data-active="git"] .etching-moon { transform: rotate(8deg); }
+.rule-flow[data-active="git"] .etching-light { transform: translateY(22px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .etching-moon, .etching-light, .etching-branch { transition: none; }
 }
