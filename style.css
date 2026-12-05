@@ -346,10 +346,10 @@ html[data-lab-synopsisproof=note] .synopsis-note{display:block}
   stroke-dasharray: .2 3.4 1.05 3.9;
 }
 
-.etching-moon {
+.etching-balance {
   transform-box: view-box;
-  transform-origin: 46.2% 50%;
-  transform: rotate(-5deg);
+  transform-origin: 46.4% 38.1%;
+  transform: rotate(-3deg);
   transition: transform .5s ease;
 }
 
@@ -370,9 +370,9 @@ html[data-lab-synopsisproof=note] .synopsis-note{display:block}
   opacity: .91;
 }
 
-.rule-flow[data-active="git"] .etching-moon { transform: rotate(8deg); }
+.rule-flow[data-active="git"] .etching-balance { transform: rotate(4deg); }
 .rule-flow[data-active="git"] .etching-light { transform: translateY(22px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .etching-moon, .etching-light, .etching-branch { transition: none; }
+  .etching-balance, .etching-light, .etching-branch { transition: none; }
 }
