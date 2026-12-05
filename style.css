@@ -373,6 +373,28 @@ html[data-lab-synopsisproof=note] .synopsis-note{display:block}
 .rule-flow[data-active="git"] .etching-balance { transform: rotate(4deg); }
 .rule-flow[data-active="git"] .etching-light { transform: translateY(22px); }
 
+.etching-glint {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rule-flow[data-active="coding"] .etching-glint-coding,
+  .rule-flow[data-active="git"] .etching-glint-git {
+    animation: etching-travel 3.2s ease-in-out both;
+  }
+}
+
+@keyframes etching-travel {
+  from { stroke-dashoffset: 7; opacity: 0; }
+  22%, 72% { opacity: .75; }
+  to { stroke-dashoffset: -100; opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .etching-balance, .etching-light, .etching-branch { transition: none; }
 }

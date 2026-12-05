@@ -55,6 +55,13 @@
                   <stop offset=".58" stop-color="var(--accent)" stop-opacity=".075"/>
                   <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
                 </radialGradient>
+                <linearGradient id="etching-filament" gradientUnits="userSpaceOnUse" x1="0" x2="806">
+                  <stop stop-color="var(--accent-minor)" stop-opacity=".15"/>
+                  <stop offset=".28" stop-color="var(--accent-strong)" stop-opacity=".53"/>
+                  <stop offset=".48" stop-color="var(--accent-strong)" stop-opacity=".22"/>
+                  <stop offset=".72" stop-color="var(--accent-strong)" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="var(--accent-minor)" stop-opacity=".18"/>
+                </linearGradient>
                 <pattern id="etching-hatch" width="3.7" height="3.7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
                   <path d="M 0 0 V 3.7" fill="none" stroke="var(--accent-strong)" stroke-width=".51" opacity=".65"/>
                 </pattern>
@@ -72,6 +79,17 @@
                 <path d="M 190 98 C 226 104 263 100 300 86"/>
                 <path d="M 455 15 C 504 3 557 5 597 15"/>
                 <path d="M 500 102 C 552 108 599 108 650 99"/>
+              </g>
+
+              <g fill="none" stroke="url(#etching-filament)" stroke-width=".45" stroke-linecap="round">
+                <path d="M -1 38 C 71 12 132 19 192 35 S 276 61 321 61"/>
+                <path d="M 26 43 C 86 24 146 30 210 51 S 281 70 319 67"/>
+                <path d="M 0 74 C 65 61 117 50 184 51 C 233 51 274 66 324 65"/>
+                <path d="M 17 93 C 98 87 153 66 222 59 C 267 55 287 60 324 60"/>
+                <path d="M 428 55 C 472 39 506 20 551 24 C 611 28 652 62 711 59 C 748 58 778 46 806 39"/>
+                <path d="M 479 36 C 521 16 560 21 604 41 S 677 68 716 66"/>
+                <path d="M 429 75 C 468 86 513 96 555 93 C 636 88 714 69 801 87"/>
+                <path d="M 474 89 C 529 104 576 98 635 87 S 740 81 806 97"/>
               </g>
 
               <g class="etching-trace etching-ink">
@@ -116,6 +134,9 @@
                 <path d="M 419 65 C 462 71 502 88 565 85 C 636 82 704 58 812 80"/>
                 <path class="etching-dotted" d="M 473 81 C 525 96 562 94 598 88 M 639 81 C 690 70 731 72 785 81"/>
               </g>
+
+              <path class="etching-glint etching-glint-coding" pathLength="100" d="M -14 67 C 74 51 147 46 218 57 S 295 69 335 60 C 361 54 385 60 410 56 C 461 44 483 19 541 20 C 606 20 650 63 721 58 C 752 56 782 46 816 38"/>
+              <path class="etching-glint etching-glint-git" pathLength="100" d="M -14 67 C 74 51 147 46 218 57 S 295 69 335 60 C 360 57 387 61 405 67 C 458 78 501 97 566 91 C 651 83 704 65 816 87"/>
 
               <g class="etching-grain" fill="var(--accent-strong)">
                 <circle cx="77" cy="34" r="1.1"/><circle cx="99" cy="46" r=".63"/><circle cx="155" cy="53" r="1.2"/>
