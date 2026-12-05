@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Themis 是一套可跨运行时复用的 AI 编码助手用户级规则，覆盖编码、验证、授权与交付。">
+  <title>Themis | AI 编码助手的共享规则</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <script>
+    try {
+      const theme = localStorage.getItem("themis-homepage-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <div class="man-col">
+      <header class="man-head live-nav-stars live-mobile-menu">
+        <nav class="xrefs" aria-label="主导航">
+          <a class="name" href="./" aria-label="Themis 首页" aria-current="page"><span class="wordmark wordmark-text">THEMIS</span></a>
+          <span class="links">
+            <a href="#start" class="ref" data-nav>接入</a>
+            <a href="#workflow" class="ref" data-nav>规则</a>
+            <a href="https://github.com/DavidHLP/Themis/commits/main/" class="ref" data-nav>更新</a>
+            <a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md" class="ref">文档 <span class="ext" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/DavidHLP/Themis/" class="ref github-ref" aria-label="Themis on GitHub, 3 stars">GITHUB<span class="ext" aria-hidden="true"> ↗</span><span class="lab-nav-stars"> / <span data-github-stars>3</span> stars</span></a>
+          </span>
+          <details class="lab-mobile-menu">
+            <summary><span class="lab-menu-word" data-menu-word>菜单</span></summary>
+            <div class="lab-mobile-menu-links">
+              <a href="#start"><span class="lab-menu-link-label">接入</span></a>
+              <a href="#workflow"><span class="lab-menu-link-label">规则</span></a>
+              <a href="https://github.com/DavidHLP/Themis/commits/main/"><span class="lab-menu-link-label">更新</span></a>
+              <a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md"><span class="lab-menu-link-label">文档 <span class="ext" aria-hidden="true">↗</span></span></a>
+              <a href="https://github.com/DavidHLP/Themis/"><span class="lab-menu-link-label">GITHUB <span class="ext" aria-hidden="true">↗</span></span><strong><span data-github-stars>3</span> stars</strong></a>
+            </div>
+          </details>
+        </nav>
+      </header>
+
+      <main class="man" data-type="website">
+        <h1 class="page-title" data-homepage-title data-h1-top="true" data-astro-cid-gnbh67lr>面向 AI 编码助手的<br><em data-astro-cid-gnbh67lr>一套共享的用户级规则</em><br><em data-astro-cid-gnbh67lr>随任务按需加载</em></h1>
+
+        <figure class="strip" data-astro-cid-col3qxz2>
+          <div class="rule-flow" id="rule-flow" data-active="coding" aria-label="客户端用户级入口连接到 SYSTEM.md，再按任务读取专项规则">
+            <ul class="rule-entries" aria-label="客户端用户级入口">
+              <li>AGENTS.md</li>
+              <li>CLAUDE.md</li>
+              <li>GEMINI.md</li>
+            </ul>
+            <div class="rule-core">SYSTEM.md</div>
+            <ul class="rule-targets" aria-label="按需读取的专项规则示例">
+              <li data-rule="coding" aria-current="true">CODING.md</li>
+              <li data-rule="git">GIT.md</li>
+            </ul>
+          </div>
+          <figcaption data-astro-cid-col3qxz2>
+            <button type="button" id="rule-cycle" disabled aria-controls="rule-flow" aria-label="切换到 Git 交付路径" data-astro-cid-col3qxz2>FIG. 1 <b data-astro-cid-col3qxz2>/</b> <span id="rule-caption" aria-live="polite">代码修改</span></button>
+          </figcaption>
+        </figure>
+
+        <section id="synopsis">
+          <h2>概览</h2>
+          <p class="body">Themis 把编码、验证、授权与工程交付的约定整理成一套共享的用户级规则。规则以 Markdown 保存，可在不同运行时中复用。</p>
+          <p class="body">在一份本地检出里维护规则，让各客户端的用户级入口指向同一份 <span class="kbd">SYSTEM.md</span>。例如，改动代码时读取编码规范，提交变更时读取 Git 交付规范。个人偏好留在各自的用户级配置，项目规则仍由各仓库管理。专项规范只有在触发条件满足时才读取，实际加载遵循宿主的指令层级。已在上下文中的共享规则直接复用。涉及外部写入时，操作仍受任务范围和宿主权限约束。</p>
+          <p class="body">从 <a class="hi" href="https://github.com/DavidHLP/Themis/blob/main/SYSTEM.md">SYSTEM.md</a> 查看核心规则和读取条件，再按当前任务找到相应的专项文档。</p>
+        </section>
+
+        <div class="social-lab live">
+          <section>
+            <h2>项目状态</h2>
+            <p class="body social-paragraph">Themis 已在 GitHub 公开，获得 <strong><span data-github-stars>3</span> 个星标</strong>。同一份规则检出可供多个客户端使用，<strong>常驻授权默认关闭</strong>，可按需为特定服务启用。</p>
+          </section>
+        </div>
+
+        <section class="sec-start" id="start">
+          <h2>快速接入</h2>
+          <div class="body install-box" data-install-box data-astro-cid-wc5sor6w>
+            <div class="pm-row" role="tablist" aria-label="接入步骤或环境" data-astro-cid-wc5sor6w>
+              <button class="pm on" type="button" role="tab" id="setup-unix" aria-controls="setup-panel" aria-selected="true" data-cmd='git clone https://github.com/DavidHLP/Themis.git "$HOME/.themis"' data-astro-cid-wc5sor6w>sh</button>
+              <span class="pmsep" aria-hidden="true" data-astro-cid-wc5sor6w>/</span>
+              <button class="pm" type="button" role="tab" id="setup-ps" aria-controls="setup-panel" aria-selected="false" tabindex="-1" data-cmd="git clone https://github.com/DavidHLP/Themis.git (Join-Path $HOME '.themis')" data-astro-cid-wc5sor6w>PowerShell</button>
+              <span class="pmsep" aria-hidden="true" data-astro-cid-wc5sor6w>/</span>
+              <button class="pm" type="button" role="tab" id="setup-cmd" aria-controls="setup-panel" aria-selected="false" tabindex="-1" data-cmd='git clone https://github.com/DavidHLP/Themis.git "%USERPROFILE%\.themis"' data-astro-cid-wc5sor6w>CMD</button>
+              <span class="pmsep" aria-hidden="true" data-astro-cid-wc5sor6w>/</span>
+              <button class="pm" type="button" role="tab" id="setup-entry" aria-controls="setup-panel" aria-selected="false" tabindex="-1" data-prompt="#" data-cmd="&lt;!-- themis:start --&gt;&#10;## Shared global rules&#10;&#10;Read &grave;~/.themis/SYSTEM.md&grave; in full before task actions unless it is already in context. Follow its conditional reading instructions and the active runtime's instruction hierarchy. Report any required file you cannot read.&#10;&lt;!-- themis:end --&gt;" data-astro-cid-wc5sor6w>入口</button>
+              <span class="pmsep" aria-hidden="true" data-astro-cid-wc5sor6w>/</span>
+              <button class="pm" type="button" role="tab" id="setup-verify" aria-controls="setup-panel" aria-selected="false" tabindex="-1" data-prompt="&gt;" data-cmd="请仅做只读检查并报告：&#10;1. 当前生效的共享规则根目录路径；&#10;2. 你能否从该目录读取一个专项文件（例如 GIT.md）；&#10;3. 当前识别到的常驻授权状态。" data-astro-cid-wc5sor6w>验证</button>
+            </div>
+            <div id="setup-panel" role="tabpanel" aria-labelledby="setup-unix">
+              <button type="button" class="install" aria-label="复制当前接入内容" data-astro-cid-wc5sor6w><span class="prompt" aria-hidden="true" data-astro-cid-wc5sor6w>$</span><span class="cmd" data-astro-cid-wc5sor6w>git clone https://github.com/DavidHLP/Themis.git "$HOME/.themis"</span><span class="hint" aria-hidden="true" data-astro-cid-wc5sor6w>复制</span></button>
+            </div>
+            <span class="visually-hidden" role="status"></span>
+          </div>
+        </section>
+
+        <section id="compatibility">
+          <h2>兼容客户端</h2>
+          <div class="body">
+            <div class="tool-grid" data-tool-grid data-astro-cid-nx4gxdsy>
+              <span class="tool" data-astro-cid-nx4gxdsy>Claude Code</span>
+              <span class="tool" data-astro-cid-nx4gxdsy>Codex</span>
+              <span class="tool" data-astro-cid-nx4gxdsy>Gemini CLI</span>
+              <span class="tool" data-astro-cid-nx4gxdsy>Antigravity</span>
+              <span class="tool" data-astro-cid-nx4gxdsy>T3 Code</span>
+              <span class="tool" data-astro-cid-nx4gxdsy>dsh</span>
+              <span class="tool extra" style="--i:0" hidden data-astro-cid-nx4gxdsy>JetBrains Air</span>
+              <span class="tool extra" style="--i:1" hidden data-astro-cid-nx4gxdsy>Cindy</span>
+              <a class="tool more" data-directory href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md#2-配置客户端用户级入口" hidden data-astro-cid-nx4gxdsy>入口说明 ↗</a>
+              <a class="tool more" data-expand data-count="2" href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md#2-配置客户端用户级入口" data-astro-cid-nx4gxdsy>+ 2 个</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow">
+          <h2>使用流程</h2>
+          <div class="flow" data-astro-cid-t4mvdel7>
+            <div class="row" data-astro-cid-t4mvdel7><span class="c" data-astro-cid-t4mvdel7><i data-astro-cid-t4mvdel7>~/.themis</i></span><span class="d" data-astro-cid-t4mvdel7>克隆一次，共用这份用户级规则。</span></div>
+            <div class="row" data-astro-cid-t4mvdel7><span class="c" data-astro-cid-t4mvdel7><i data-astro-cid-t4mvdel7>AGENTS.md</i> / CLAUDE.md</span><span class="d" data-astro-cid-t4mvdel7>在当前 profile 的有效入口追加受管块。若宿主无法展开波浪号，使用实际绝对路径。</span></div>
+            <div class="row" data-astro-cid-t4mvdel7><span class="c" data-astro-cid-t4mvdel7><a href="https://github.com/DavidHLP/Themis/blob/main/SYSTEM.md">SYSTEM.md</a></span><span class="d" data-astro-cid-t4mvdel7>由用户级入口指向。规则在会话中已加载时直接复用。</span></div>
+            <div class="row" data-astro-cid-t4mvdel7><span class="c" data-astro-cid-t4mvdel7><a href="https://github.com/DavidHLP/Themis/blob/main/CODING.md">CODING.md</a> / <a href="https://github.com/DavidHLP/Themis/blob/main/GIT.md">GIT.md</a></span><span class="d" data-astro-cid-t4mvdel7>随代码改动、Git 或 GitHub 操作按需读取。</span></div>
+            <div class="row" data-astro-cid-t4mvdel7><span class="c" data-astro-cid-t4mvdel7><i data-astro-cid-t4mvdel7>接入验证</i></span><span class="d" data-astro-cid-t4mvdel7>从另一个目录开启新会话，核对加载来源并发送只读检查。</span></div>
+          </div>
+        </section>
+
+        <section id="links">
+          <h2>链接</h2>
+          <p class="body"><a href="https://github.com/DavidHLP/Themis/">GitHub</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md#规则地图">规则地图</a><span class="sep" aria-hidden="true">·</span><span data-github-stars>3</span> stars<span class="sep" aria-hidden="true">·</span><a href="https://github.com/DavidHLP/Themis/blob/main/README.md" lang="en">English README</a></p>
+        </section>
+
+        <footer id="footer" class="man-foot">
+          <nav class="foot-rows" aria-label="页脚">
+            <div class="foot-row">
+              <p class="foot-label">项目</p>
+              <ul>
+                <li><a href="https://github.com/DavidHLP/Themis/commits/main/">更新记录</a></li>
+                <li><a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md" data-external="true">使用文档</a></li>
+                <li><a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md#加载架构">加载架构</a></li>
+              </ul>
+            </div>
+            <div class="foot-row">
+              <p class="foot-label">参与</p>
+              <ul>
+                <li><a href="https://github.com/DavidHLP/Themis/" data-external="true">GitHub</a></li>
+                <li><a href="https://github.com/DavidHLP/Themis/issues" data-external="true">问题反馈</a></li>
+                <li><a href="https://github.com/DavidHLP/Themis/blob/main/CONTRIBUTING.md">贡献指南</a></li>
+                <li><a href="https://github.com/DavidHLP/Themis/blob/main/README.zh-CN.md#可选启用常驻授权">常驻授权</a></li>
+              </ul>
+            </div>
+            <div class="foot-row">
+              <p class="foot-label">网站</p>
+              <ul>
+                <li><a href="https://github.com/DavidHLP/Sites-Themis" data-external="true">网站源码</a></li>
+                <li><a href="#synopsis">关于 Themis</a></li>
+                <li><a href="./fonts-OFL.txt">字体许可</a></li>
+              </ul>
+            </div>
+          </nav>
+          <div class="foot-base">
+            <span>Themis / DavidHLP</span>
+            <button class="theme-cycle" type="button" aria-label="切换颜色主题">主题 <span data-mode>AUTO</span></button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>
