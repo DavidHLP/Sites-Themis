@@ -1,4 +1,32 @@
 (() => {
+  const labels = document.documentElement.lang === 'en' ? {
+    coding: 'Editing code · CODING.md',
+    git: 'Git workflow · GIT.md',
+    showCoding: 'Show the code editing workflow',
+    showGit: 'Show the Git workflow',
+    copy: 'Copy',
+    copied: 'Copied',
+    manualCopy: 'Copy manually',
+    copiedStatus: 'Copied to clipboard.',
+    manualCopyStatus: 'Select the text and copy it manually.',
+    expand: count => `+ ${count} more`,
+    collapse: '− Show less',
+    stars: label => `Themis on GitHub, ${label} ${label === '1' ? 'star' : 'stars'}`,
+  } : {
+    coding: '代码修改 · CODING.md',
+    git: 'Git 交付 · GIT.md',
+    showCoding: '切换到代码修改路径',
+    showGit: '切换到 Git 交付路径',
+    copy: '复制',
+    copied: '已复制',
+    manualCopy: '手动复制',
+    copiedStatus: '已复制。',
+    manualCopyStatus: '请选中内容并手动复制。',
+    expand: count => `+ ${count} 个`,
+    collapse: '− 收起',
+    stars: label => `Themis 的 GitHub 仓库，${label} 个星标`,
+  };
+
   const themeKey = 'themis-homepage-theme';
   const modes = ['auto', 'light', 'dark'];
   const themeButton = document.querySelector('.theme-cycle');
@@ -35,8 +63,8 @@
   cycle.addEventListener('click', () => {
     const showGit = flow.dataset.active === 'coding';
     flow.dataset.active = showGit ? 'git' : 'coding';
-    ruleCaption.textContent = showGit ? 'Git 交付 · GIT.md' : '代码修改 · CODING.md';
-    cycle.setAttribute('aria-label', showGit ? '切换到代码修改路径' : '切换到 Git 交付路径');
+    ruleCaption.textContent = showGit ? labels.git : labels.coding;
+    cycle.setAttribute('aria-label', showGit ? labels.showCoding : labels.showGit);
   });
   cycle.disabled = false;
 
@@ -53,7 +81,7 @@
     prompt.textContent = tab.dataset.prompt || '$';
     clearTimeout(copyReset);
     copyStatus.textContent = '';
-    copyHint.textContent = '复制';
+    copyHint.textContent = labels.copy;
     for (const item of tabs) {
       const selected = item === tab;
       item.classList.toggle('on', selected);
@@ -104,10 +132,10 @@
       }
     }
     if (command.textContent !== value) return;
-    copyHint.textContent = copied ? '已复制' : '手动复制';
-    copyStatus.textContent = copied ? '已复制。' : '请选中内容并手动复制。';
+    copyHint.textContent = copied ? labels.copied : labels.manualCopy;
+    copyStatus.textContent = copied ? labels.copiedStatus : labels.manualCopyStatus;
     clearTimeout(copyReset);
-    copyReset = setTimeout(() => { copyHint.textContent = '复制'; }, 1600);
+    copyReset = setTimeout(() => { copyHint.textContent = labels.copy; }, 1600);
   });
 
   const grid = document.querySelector('[data-tool-grid]');
@@ -119,7 +147,7 @@
     event.preventDefault();
     const expanded = expand.getAttribute('aria-expanded') === 'false';
     extraTools.forEach((item) => { item.hidden = !expanded; });
-    expand.textContent = expanded ? '− 收起' : `+ ${expand.dataset.count} 个`;
+    expand.textContent = expanded ? labels.collapse : labels.expand(expand.dataset.count);
     expand.setAttribute('aria-expanded', String(expanded));
   });
   expand.addEventListener('keydown', (event) => {
@@ -160,11 +188,8 @@
     const label = count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count);
     for (const item of document.querySelectorAll('[data-github-stars]')) {
       item.textContent = label;
-      const link = item.closest('a[aria-label]');
-      if (link?.getAttribute('aria-label')?.startsWith('Themis on GitHub,')) {
-        link.setAttribute('aria-label', `Themis on GitHub, ${label} stars`);
-      }
     }
+    document.querySelector('.github-ref').setAttribute('aria-label', labels.stars(label));
   }
   updateStars();
 })();
