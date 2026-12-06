@@ -5,6 +5,7 @@ import {
   clients, extraClients, repository, siteRepository, source, systemRules,
   translations, updates, type Language,
 } from '../content';
+import { base, languagePaths } from '../paths';
 import '../styles/fonts.css';
 import '../styles/site.css';
 import '../styles/common-ground.css';
@@ -16,10 +17,9 @@ interface Props {
 const { lang } = Astro.props;
 const copy = translations[lang];
 const otherLang = lang === 'en' ? 'zh-CN' : 'en';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const languageLinks = [
-  { lang: 'zh-CN', label: '中文', name: '简体中文', href: base },
-  { lang: 'en', label: 'EN', name: 'English', href: base + 'en.html' },
+  { lang: 'zh-CN', label: '中文', name: '简体中文', href: languagePaths['zh-CN'] },
+  { lang: 'en', label: 'EN', name: 'English', href: languagePaths.en },
 ] as const;
 const readme = `${source}/${copy.readme}`;
 const directory = `${readme}#${copy.directoryId}`;
@@ -56,6 +56,7 @@ const footerRows = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={copy.description} />
     <title>{copy.title}</title>
+    <link rel="canonical" href={new URL(languagePaths[lang], Astro.site)} />
     {languageLinks.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
     <link rel="icon" href={base + 'favicon.png'} type="image/png" />
     <script is:inline>
@@ -75,7 +76,7 @@ const footerRows = [
       <div class="man-col">
         <header class="man-head">
           <nav class="xrefs" aria-label={copy.nav}>
-            <a class="name" href={lang === 'en' ? languageLinks[1].href : base} aria-label={copy.home} aria-current="page">
+            <a class="name" href={languagePaths[lang]} aria-label={copy.home} aria-current="page">
               <span class="wordmark">THEMIS</span>
             </a>
             <div class="links">
