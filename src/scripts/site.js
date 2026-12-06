@@ -9,7 +9,6 @@
     manualCopy: 'Copy manually',
     copiedStatus: 'Copied to clipboard.',
     manualCopyStatus: 'Select the text and copy it manually.',
-    expand: count => `+ ${count} more`,
     collapse: '− Show less',
     stars: label => `Themis on GitHub, ${label} ${label === '1' ? 'star' : 'stars'}`,
   } : {
@@ -22,7 +21,6 @@
     manualCopy: '手动复制',
     copiedStatus: '已复制。',
     manualCopyStatus: '请选中内容并手动复制。',
-    expand: count => `+ ${count} 个`,
     collapse: '− 收起',
     stars: label => `Themis 的 GitHub 仓库，${label} 个星标`,
   };
@@ -140,6 +138,7 @@
 
   const grid = document.querySelector('[data-tool-grid]');
   const expand = grid.querySelector('[data-expand]');
+  const collapsedLabel = expand.textContent;
   const extraTools = grid.querySelectorAll('.extra, [data-directory]');
   expand.setAttribute('role', 'button');
   expand.setAttribute('aria-expanded', 'false');
@@ -147,7 +146,7 @@
     event.preventDefault();
     const expanded = expand.getAttribute('aria-expanded') === 'false';
     extraTools.forEach((item) => { item.hidden = !expanded; });
-    expand.textContent = expanded ? labels.collapse : labels.expand(expand.dataset.count);
+    expand.textContent = expanded ? labels.collapse : collapsedLabel;
     expand.setAttribute('aria-expanded', String(expanded));
   });
   expand.addEventListener('keydown', (event) => {

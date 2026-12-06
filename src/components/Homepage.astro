@@ -151,7 +151,7 @@ const footerRows = [
                 {clients.map((client) => <span class="tool">{client}</span>)}
                 {extraClients.map((client, index) => <span class="tool extra" style={`--i:${index}`} hidden>{client}</span>)}
                 <a class="tool more" data-directory href={directory} hidden>{copy.directory} ↗</a>
-                <a class="tool more" data-expand data-count={extraClients.length} href={directory}>{copy.more}</a>
+                <a class="tool more" data-expand href={directory}>{copy.more}</a>
               </div>
             </div>
           </section>
