@@ -31,6 +31,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency:
@@ -40,6 +41,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check that this run is still at the tip of main
+        id: freshness
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha') || [[ ! "$main_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Could not determine the current main commit. Deployment blocked."
+            exit 1
+          fi
+          if [[ "$GITHUB_SHA" != "$main_sha" ]]; then
+            echo "Skipping stale deployment for $GITHUB_SHA. Current main is $main_sha."
+            exit 0
+          fi
+          echo 'deploy=true' >> "$GITHUB_OUTPUT"
       - name: Deploy to GitHub Pages
+        if: steps.freshness.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { test } from 'node:test';
 
 const base = '/Sites-Themis/';
+const site = new URL('https://davidhlp.github.io');
 const output = new URL('../dist/', import.meta.url);
 const pages = [
   { file: 'index.html', lang: 'zh-CN', other: 'en.html' },
@@ -27,9 +28,23 @@ for (const { file, lang, other } of pages) {
       /<script\b(?=[^>]*\stype="module")[^>]*\ssrc="[^"]+\.js"[^>]*>/.test(html),
       `${file} is missing its client-side module script`,
     );
+    let localFonts = 0;
     for (const [, path] of assets) {
       assert.ok(path.startsWith(base), `asset is outside the Pages base: ${path}`);
-      assert.ok((await stat(new URL(path.slice(base.length), output))).size > 0);
+      const asset = new URL(path.slice(base.length), output);
+      assert.ok((await stat(asset)).size > 0);
+      if (!path.endsWith('.css')) continue;
+
+      const css = await readFile(asset, 'utf8');
+      for (const [, , reference] of css.matchAll(/url\(\s*(['"]?)([^'"\s)]+\.woff2?(?:[?#][^'"\s)]*)?)\1\s*\)/gi)) {
+        const font = new URL(reference, new URL(path, site));
+        if (font.origin !== site.origin) continue;
+        assert.ok(font.pathname.startsWith(base), `font is outside the Pages base: ${font.pathname}`);
+        const bundled = await stat(new URL(font.pathname.slice(base.length), output));
+        assert.ok(bundled.isFile() && bundled.size > 0, `font is empty or missing: ${font.pathname}`);
+        localFonts++;
+      }
     }
+    assert.ok(localFonts > 0, `${file} is missing bundled font references`);
   });
 }
