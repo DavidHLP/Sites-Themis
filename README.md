@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-中文首页为 `http://localhost:4321/Sites-Themis/`，英文首页为 `http://localhost:4321/Sites-Themis/en.html`。
+访问 `http://localhost:4321/Sites-Themis/` 会默认进入英文页 `/Sites-Themis/en/`。中文页位于 `/Sites-Themis/zh/`，旧英文地址 `/Sites-Themis/en.html` 会跳转到新的英文页。
 
 ```sh
 npm run build

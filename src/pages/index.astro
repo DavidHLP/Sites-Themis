@@ -1,5 +1,5 @@
 ---
-import Homepage from '../components/Homepage.astro';
----
+import { languagePaths } from '../paths';
 
-<Homepage lang="zh-CN" />
+return Astro.redirect(languagePaths.en, 301);
+---

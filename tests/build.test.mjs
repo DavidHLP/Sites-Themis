@@ -6,15 +6,26 @@ const base = '/Sites-Themis/';
 const site = new URL('https://davidhlp.github.io');
 const output = new URL('../dist/', import.meta.url);
 const pages = [
-  { file: 'index.html', lang: 'zh-CN', other: 'en.html' },
-  { file: 'en.html', lang: 'en', other: '' },
+  { route: 'en/', lang: 'en', other: 'zh/' },
+  { route: 'zh/', lang: 'zh-CN', other: 'en/' },
 ];
 
-for (const { file, lang, other } of pages) {
+for (const file of ['index.html', 'en.html']) {
+  test(`${file} redirects to the default English page`, async () => {
+    const html = await readFile(new URL(file, output), 'utf8');
+    assert.ok(html.includes(`http-equiv="refresh" content="0;url=${base}en/"`));
+    assert.ok(html.includes(`href="${base}en/"`));
+  });
+}
+
+for (const { route, lang, other } of pages) {
+  const file = route + 'index.html';
   test(`${file} preserves the localized route and site assets`, async () => {
     const html = await readFile(new URL(file, output), 'utf8');
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.ok(html.includes(`<a href="${base + other}" hreflang=`));
+    assert.ok(html.includes(`<a class="name" href="${base + route}"`));
+    assert.ok(html.includes(`rel="canonical" href="${new URL(base + route, site)}"`));
     assert.match(html, /<svg [^>]*class="tm-art"/);
     assert.doesNotMatch(html, /preview-tools|rule-etching/);
 
