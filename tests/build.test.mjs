@@ -23,6 +23,10 @@ for (const { file, lang, other } of pages) {
 
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|png|txt))"/g)];
     assert.ok(assets.some(([, path]) => path.endsWith('.css')));
+    assert.ok(
+      /<script\b(?=[^>]*\stype="module")[^>]*\ssrc="[^"]+\.js"[^>]*>/.test(html),
+      `${file} is missing its client-side module script`,
+    );
     for (const [, path] of assets) {
       assert.ok(path.startsWith(base), `asset is outside the Pages base: ${path}`);
       assert.ok((await stat(new URL(path.slice(base.length), output))).size > 0);
