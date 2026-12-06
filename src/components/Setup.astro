@@ -1,0 +1,57 @@
+---
+import { repository, translations, type Language } from '../content';
+
+interface Props {
+  lang: Language;
+}
+
+const copy = translations[Astro.props.lang];
+const clone = `git clone ${repository}.git`;
+const shellCommand = `${clone} "$HOME/.themis"`;
+const entry = [
+  '<!-- themis:start -->',
+  '## Shared global rules',
+  '',
+  "Read `~/.themis/SYSTEM.md` in full before task actions unless it is already in context. Follow its conditional reading instructions and the active runtime's instruction hierarchy. Report any required file you cannot read.",
+  '<!-- themis:end -->',
+].join('\n');
+const tabs = [
+  { id: 'unix', label: 'sh', command: shellCommand },
+  { id: 'ps', label: 'PowerShell', command: `${clone} (Join-Path $HOME '.themis')` },
+  { id: 'cmd', label: 'CMD', command: `${clone} "%USERPROFILE%\\.themis"` },
+  { id: 'entry', label: copy.entry, command: entry, prompt: '#' },
+  { id: 'verify', label: copy.verify, command: copy.verifyPrompt, prompt: '>' },
+];
+---
+
+<section class="sec-start" id="start">
+  <h2>{copy.setup}</h2>
+  <div class="body install-box" data-install-box>
+    <div class="pm-row" role="tablist" aria-label={copy.setupTabs}>
+      {tabs.map((tab, index) => (
+        <>
+          {index > 0 && <span class="pmsep" aria-hidden="true">/</span>}
+          <button
+            class:list={['pm', { on: index === 0 }]}
+            type="button"
+            role="tab"
+            id={`setup-${tab.id}`}
+            aria-controls="setup-panel"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-cmd={tab.command}
+            data-prompt={tab.prompt}
+          >{tab.label}</button>
+        </>
+      ))}
+    </div>
+    <div id="setup-panel" role="tabpanel" aria-labelledby="setup-unix">
+      <button type="button" class="install" aria-label={copy.copyLabel}>
+        <span class="prompt" aria-hidden="true">$</span>
+        <span class="cmd">{shellCommand}</span>
+        <span class="hint" aria-hidden="true">{copy.copy}</span>
+      </button>
+    </div>
+    <span class="visually-hidden" role="status"></span>
+  </div>
+</section>

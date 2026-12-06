@@ -1,0 +1,208 @@
+---
+import Setup from './Setup.astro';
+import artwork from '../assets/common-ground.svg?raw';
+import {
+  clients, extraClients, repository, siteRepository, source, systemRules,
+  translations, updates, type Language,
+} from '../content';
+import '../styles/fonts.css';
+import '../styles/site.css';
+import '../styles/common-ground.css';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy = translations[lang];
+const otherLang = lang === 'en' ? 'zh-CN' : 'en';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const languageLinks = [
+  { lang: 'zh-CN', label: '中文', name: '简体中文', href: base },
+  { lang: 'en', label: 'EN', name: 'English', href: base + 'en.html' },
+] as const;
+const readme = `${source}/${copy.readme}`;
+const directory = `${readme}#${copy.directoryId}`;
+const navLinks = [
+  { label: copy.setupLink, href: '#start' },
+  { label: copy.rulesLink, href: '#workflow' },
+  { label: copy.updatesLink, href: updates },
+  { label: copy.docsLink, href: readme, external: true },
+];
+const footerRows = [
+  { label: copy.project, links: [
+    { label: copy.updatesFooter, href: updates },
+    { label: copy.docs, href: readme, external: true },
+    { label: copy.loading, href: `${readme}#${copy.loadingId}` },
+  ] },
+  { label: copy.contribute, links: [
+    { label: 'GitHub', href: repository + '/', external: true },
+    { label: copy.issue, href: repository + '/issues', external: true },
+    { label: copy.contributing, href: source + '/CONTRIBUTING.md' },
+    { label: copy.standing, href: `${readme}#${copy.standingId}` },
+  ] },
+  { label: copy.site, links: [
+    { label: copy.siteSource, href: siteRepository, external: true },
+    { label: copy.about, href: '#synopsis' },
+    { label: copy.fontLicense, href: base + 'fonts-OFL.txt' },
+  ] },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={copy.description} />
+    <title>{copy.title}</title>
+    {languageLinks.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
+    <link rel="icon" href={base + 'favicon.png'} type="image/png" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('themis-homepage-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // Follow the system theme when storage is unavailable.
+      }
+    </script>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <div class="man-col">
+        <header class="man-head">
+          <nav class="xrefs" aria-label={copy.nav}>
+            <a class="name" href={lang === 'en' ? languageLinks[1].href : base} aria-label={copy.home} aria-current="page">
+              <span class="wordmark">THEMIS</span>
+            </a>
+            <div class="links">
+              {navLinks.map((link) => (
+                <a class="ref" href={link.href}>
+                  {link.label}{link.external && <span class="ext" aria-hidden="true"> ↗</span>}
+                </a>
+              ))}
+              <a class="ref github-ref" href={repository + '/'} aria-label={copy.githubLabel}>
+                GITHUB<span class="nav-stars"> / <span data-github-stars>3</span> {copy.stars}</span>
+              </a>
+            </div>
+            <details class="mobile-menu">
+              <summary>{copy.menu}</summary>
+              <div class="mobile-menu-links">
+                {navLinks.map((link) => (
+                  <a href={link.href}>
+                    <span class="mobile-menu-label">
+                      {link.label}{link.external && <span class="ext" aria-hidden="true">↗</span>}
+                    </span>
+                  </a>
+                ))}
+                <a href={repository + '/'}>
+                  <span class="mobile-menu-label">GITHUB <span class="ext" aria-hidden="true">↗</span></span>
+                  <strong><span data-github-stars>3</span> {copy.stars}</strong>
+                </a>
+              </div>
+            </details>
+            <span class="language-switch" role="group" aria-label={copy.language}>
+              {languageLinks.map((item, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true">/</span>}
+                  {lang === item.lang
+                    ? <span lang={item.lang} aria-current="page">{item.label}</span>
+                    : <a href={item.href} hreflang={item.lang} lang={item.lang} aria-label={item.name}>{item.label}</a>}
+                </>
+              ))}
+            </span>
+          </nav>
+        </header>
+
+        <main class="man">
+          <h1 class="page-title">{copy.headline}</h1>
+          <figure class="strip">
+            <div class="rule-flow" id="rule-flow" data-active="coding" role="img" aria-label={copy.artwork}>
+              <Fragment set:html={artwork} />
+            </div>
+            <figcaption>
+              <button type="button" id="rule-cycle" disabled aria-controls="rule-flow" aria-label={copy.ruleLabel}>
+                FIG. 1 <b aria-hidden="true">/</b> <span id="rule-caption" aria-live="polite">{copy.ruleCaption}</span><span class="rule-cycle-glyph" aria-hidden="true">⇄</span>
+              </button>
+            </figcaption>
+          </figure>
+
+          <section id="synopsis">
+            <h2>{copy.overview}</h2>
+            <p class="body">{copy.summary}</p>
+            <p class="body">{copy.rulesBefore}<span class="kbd">SYSTEM.md</span>{copy.rulesAfter}</p>
+            <p class="body">{copy.startBefore}<a class="hi" href={systemRules}>SYSTEM.md</a>{copy.startAfter}</p>
+          </section>
+
+          <section>
+            <h2>{copy.status}</h2>
+            <p class="body social-paragraph">{copy.statusBefore}<strong>{copy.authorization}</strong>{copy.statusAfter}</p>
+          </section>
+
+          <Setup lang={lang} />
+
+          <section id="compatibility">
+            <h2>{copy.compatibility}</h2>
+            <div class="body">
+              <div class="tool-grid" data-tool-grid>
+                {clients.map((client) => <span class="tool">{client}</span>)}
+                {extraClients.map((client, index) => <span class="tool extra" style={`--i:${index}`} hidden>{client}</span>)}
+                <a class="tool more" data-directory href={directory} hidden>{copy.directory} ↗</a>
+                <a class="tool more" data-expand data-count={extraClients.length} href={directory}>{copy.more}</a>
+              </div>
+            </div>
+          </section>
+
+          <section id="workflow">
+            <h2>{copy.workflow}</h2>
+            <div class="flow">
+              <div class="row"><span class="c"><i>~/.themis</i></span><span class="d">{copy.cloneStep}</span></div>
+              <div class="row"><span class="c"><i>AGENTS.md</i> / CLAUDE.md</span><span class="d">{copy.entryStep}</span></div>
+              <div class="row"><span class="c"><a href={systemRules}>SYSTEM.md</a></span><span class="d">{copy.rulesStep}</span></div>
+              <div class="row">
+                <span class="c"><a href={source + '/CODING.md'}>CODING.md</a> / <a href={source + '/GIT.md'}>GIT.md</a></span>
+                <span class="d">{copy.readStep}</span>
+              </div>
+              <div class="row"><span class="c"><i>{copy.verifyStep}</i></span><span class="d">{copy.verificationStep}</span></div>
+            </div>
+          </section>
+
+          <section id="links">
+            <h2>{copy.links}</h2>
+            <p class="body">
+              <a href={repository + '/'}>GitHub</a><span class="sep" aria-hidden="true">·</span>
+              <a href={`${readme}#${copy.ruleMapId}`}>{copy.ruleMap}</a><span class="sep" aria-hidden="true">·</span>
+              <span data-github-stars>3</span> {copy.stars}<span class="sep" aria-hidden="true">·</span>
+              <a href={`${source}/${translations[otherLang].readme}`} lang={otherLang}>{copy.otherReadme}</a>
+            </p>
+          </section>
+
+          <footer id="footer" class="man-foot">
+            <nav class="foot-rows" aria-label={copy.footer}>
+              {footerRows.map((row) => (
+                <div class="foot-row">
+                  <p class="foot-label">{row.label}</p>
+                  <ul>
+                    {row.links.map((link) => (
+                      <li><a href={link.href} data-external={link.external ? 'true' : undefined}>{link.label}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+            <div class="foot-base">
+              <span>Themis / DavidHLP</span>
+              <button class="theme-cycle" type="button" aria-label={copy.themeLabel}>
+                {copy.theme} <span data-mode>AUTO</span>
+              </button>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+  </body>
+</html>
