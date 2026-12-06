@@ -46,7 +46,7 @@
   });
   themeButton.querySelector('[data-mode]').textContent = mode;
 
-  const menu = document.querySelector('.lab-mobile-menu');
+  const menu = document.querySelector('.mobile-menu');
   for (const link of menu.querySelectorAll('a')) {
     link.addEventListener('click', () => { menu.open = false; });
   }

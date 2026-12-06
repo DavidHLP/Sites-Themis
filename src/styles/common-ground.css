@@ -1,0 +1,101 @@
+.rule-flow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 3;
+  overflow: hidden;
+}
+
+.rule-flow > .tm-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: visible;
+}
+
+@media (max-width: 700px) {
+  /* The centered crop keeps the sculpture inside the frame. */
+  .rule-flow {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+.tm-art .tm-line {
+  fill: none;
+  stroke: var(--art-line, #777465);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.tm-art .tm-ghost {
+  stroke-opacity: 0.22;
+}
+.tm-art .tm-contour {
+  stroke-opacity: 0.48;
+}
+.tm-art .tm-solid {
+  fill: var(--art-solid, #333b37);
+}
+.tm-art .tm-copper {
+  fill: var(--art-copper, #bd6947);
+}
+
+.tm-art .tm-sculpture {
+  filter: var(--art-filter, none);
+  stroke-width: 1.12;
+  stroke-linejoin: round;
+}
+
+.tm-art .tm-engraving {
+  fill: none;
+  stroke: #eddfc5;
+  stroke-opacity: 0.28;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] {
+  --art-filter: url(#tm-surface-lift);
+  --art-line: #b4a58b;
+  --art-solid: #dbceaf;
+  --art-copper: #d18a67;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --art-filter: url(#tm-surface-lift);
+    --art-line: #b4a58b;
+    --art-solid: #dbceaf;
+    --art-copper: #d18a67;
+  }
+}
+
+.tm-art .tm-state {
+  transform-origin: 603px 175px;
+}
+
+.rule-flow[data-active="git"] .tm-state {
+  transform: translate(0, 3px) rotate(1.6deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm-art .tm-state {
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tm-art .tm-float {
+    animation: ribbon-float 16s ease-in-out infinite;
+  }
+}
+
+@keyframes ribbon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
