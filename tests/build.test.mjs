@@ -6,26 +6,25 @@ const base = '/Sites-Themis/';
 const site = new URL('https://davidhlp.github.io');
 const output = new URL('../dist/', import.meta.url);
 const pages = [
-  { route: 'en/', lang: 'en', other: 'zh/' },
-  { route: 'zh/', lang: 'zh-CN', other: 'en/' },
+  { file: 'index.html', lang: 'en', home: 'en/', other: 'zh/' },
+  { file: 'en/index.html', lang: 'en', home: 'en/', other: 'zh/' },
+  { file: 'zh/index.html', lang: 'zh-CN', home: 'zh/', other: 'en/' },
 ];
 
-for (const file of ['index.html', 'en.html']) {
-  test(`${file} redirects to the default English page`, async () => {
-    const html = await readFile(new URL(file, output), 'utf8');
-    assert.ok(html.includes(`http-equiv="refresh" content="0;url=${base}en/"`));
-    assert.ok(html.includes(`href="${base}en/"`));
-  });
-}
+test('en.html redirects to the default English page', async () => {
+  const html = await readFile(new URL('en.html', output), 'utf8');
+  assert.ok(html.includes(`http-equiv="refresh" content="0;url=${base}en/"`));
+  assert.ok(html.includes(`href="${base}en/"`));
+});
 
-for (const { route, lang, other } of pages) {
-  const file = route + 'index.html';
-  test(`${file} preserves the localized route and site assets`, async () => {
+for (const { file, lang, home, other } of pages) {
+  test(`${file} renders the localized page and site assets directly`, async () => {
     const html = await readFile(new URL(file, output), 'utf8');
+    assert.doesNotMatch(html, /<meta\b[^>]*\bhttp-equiv=["']refresh["']/i);
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.ok(html.includes(`<a href="${base + other}" hreflang=`));
-    assert.ok(html.includes(`<a class="name" href="${base + route}"`));
-    assert.ok(html.includes(`rel="canonical" href="${new URL(base + route, site)}"`));
+    assert.ok(html.includes(`<a class="name" href="${base + home}"`));
+    assert.ok(html.includes(`rel="canonical" href="${new URL(base + home, site)}"`));
     assert.match(html, /<svg [^>]*class="tm-art"/);
     assert.doesNotMatch(html, /preview-tools|rule-etching/);
 

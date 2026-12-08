@@ -4,9 +4,9 @@ Themis 的中英文官网，使用 Astro 静态构建。
 
 ## 线上站点
 
-- 英文页：<https://davidhlp.github.io/Sites-Themis/en/>
+- 英文首页：<https://davidhlp.github.io/Sites-Themis/>
 - 中文页：<https://davidhlp.github.io/Sites-Themis/zh/>
-- 根路径和旧英文地址 `/Sites-Themis/en.html` 会跳转到英文页。
+- `/Sites-Themis/en/` 也可直接访问英文页，旧地址 `/Sites-Themis/en.html` 会跳转到该英文页。
 
 ## 本地开发
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-访问 `http://localhost:4321/Sites-Themis/` 会默认进入英文页 `/Sites-Themis/en/`。中文页位于 `/Sites-Themis/zh/`，旧英文地址 `/Sites-Themis/en.html` 会跳转到新的英文页。
+访问 `http://localhost:4321/Sites-Themis/` 会直接显示英文首页，中文页位于 `/Sites-Themis/zh/`。
 
 ```sh
 npm run build
