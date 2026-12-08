@@ -93,25 +93,35 @@ body {
   padding-bottom: 1.05rem;
   margin-bottom: 2.3rem;
 }
-.man-head .wordmark {
-  height: 0.78em;
-  display: inline-block;
-  vertical-align: -0.01em;
-  font-size: 0.78em;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
-}
 .man-head .xrefs {
   width: 100%;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
 }
 a.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
   color: var(--ink);
-  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
+}
+a.name::before {
+  content: "";
+  flex: none;
+  width: 1.25em;
+  aspect-ratio: 7 / 8;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: conic-gradient(
+    #e8af8c 60deg,
+    #8c4229 60deg 180deg,
+    var(--accent) 180deg 300deg,
+    #e8af8c 300deg
+  );
 }
 a.name:hover {
   color: var(--accent-strong);
@@ -360,7 +370,6 @@ h2 {
     position: relative;
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
     gap: 1rem;
   }
   .man-head .links {
