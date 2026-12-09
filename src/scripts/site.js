@@ -1,9 +1,9 @@
 (() => {
   const labels = document.documentElement.lang === 'en' ? {
-    coding: 'Editing code · CODING.md',
-    git: 'Git workflow · GIT.md',
-    showCoding: 'Show the code editing workflow',
-    showGit: 'Show the Git workflow',
+    coding: 'Code & review · CODING.md',
+    git: 'Git delivery · GIT.md',
+    showCoding: 'Show the code and review workflow',
+    showGit: 'Show the Git delivery workflow',
     copy: 'Copy',
     copied: 'Copied',
     manualCopy: 'Copy manually',
@@ -12,9 +12,9 @@
     collapse: '− Show less',
     stars: label => `Themis on GitHub, ${label} ${label === '1' ? 'star' : 'stars'}`,
   } : {
-    coding: '代码修改 · CODING.md',
+    coding: '编码与审查 · CODING.md',
     git: 'Git 交付 · GIT.md',
-    showCoding: '切换到代码修改路径',
+    showCoding: '切换到编码与审查路径',
     showGit: '切换到 Git 交付路径',
     copy: '复制',
     copied: '已复制',
