@@ -623,10 +623,11 @@ h2 {
   display: flex;
 }
 .row + .row {
-  margin-top: 0.28rem;
+  margin-top: 0.45rem;
 }
 .c {
   flex: 0 0 27ch;
+  padding-right: 1.5ch;
   color: var(--ink);
   font-weight: 500;
 }
@@ -635,7 +636,31 @@ h2 {
   color: var(--accent-strong);
 }
 .d {
+  min-width: 0;
   color: var(--ink-dim);
+}
+#rules .row + .row {
+  margin-top: 0.75rem;
+}
+.rule-files {
+  display: block;
+  margin-bottom: 0.25rem;
+  line-height: 1.75;
+}
+.rule-desc {
+  display: block;
+}
+.d a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-border);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.d a:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 @media (max-width: 700px) {
   .row {
@@ -646,6 +671,7 @@ h2 {
   }
   .c {
     flex-basis: auto;
+    padding-right: 0;
   }
 }
 
@@ -733,6 +759,7 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   a.ref,
   .body a,
+  .d a,
   .strip figcaption button,
   .pm,
   .install,

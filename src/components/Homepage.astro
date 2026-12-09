@@ -25,15 +25,37 @@ const readme = `${source}/${copy.readme}`;
 const directory = `${readme}#${copy.directoryId}`;
 const navLinks = [
   { label: copy.setupLink, href: '#start' },
-  { label: copy.rulesLink, href: '#workflow' },
+  { label: copy.rulesLink, href: '#rules' },
   { label: copy.updatesLink, href: updates },
   { label: copy.docsLink, href: readme, external: true },
 ];
+const ruleFiles = {
+  engineering: [
+    { label: 'CODING.md', href: source + '/CODING.md' },
+    { label: 'GIT.md', href: source + '/GIT.md' },
+    { label: 'PERFORMANCE.md', href: source + '/PERFORMANCE.md' },
+    { label: 'Design.md', href: source + '/Design.md' },
+    { label: 'AWS.md', href: source + '/AWS.md' },
+  ],
+  work: [
+    { label: 'WORK.md', href: source + '/WORK.md' },
+    { label: 'SUBAGENT_INSTRUCTIONS.md', href: source + '/SUBAGENT_INSTRUCTIONS.md' },
+    { label: 'T3CodeAgent.md', href: source + '/T3CodeAgent.md' },
+    { label: 'CONTEXTBRIDGE.md', href: source + '/CONTEXTBRIDGE.md' },
+  ],
+  judgment: [
+    { label: 'PRINCIPLES.md', href: source + '/PRINCIPLES.md' },
+    { label: 'MODELSPEC.md', href: source + '/MODELSPEC.md' },
+    { label: 'CUSTOMER.md', href: source + '/CUSTOMER.md' },
+    { label: 'TOOLS.md', href: source + '/TOOLS.md' },
+  ],
+};
 const footerRows = [
   { label: copy.project, links: [
     { label: copy.updatesFooter, href: updates },
     { label: copy.docs, href: readme, external: true },
     { label: copy.loading, href: `${readme}#${copy.loadingId}` },
+    { label: copy.license, href: source + '/LICENSE' },
   ] },
   { label: copy.contribute, links: [
     { label: 'GitHub', href: repository + '/', external: true },
@@ -157,6 +179,53 @@ const footerRows = [
             </div>
           </section>
 
+          <section id="rules">
+            <h2>{copy.rules}</h2>
+            <div class="flow">
+              <div class="row">
+                <span class="c"><a href={systemRules}>SYSTEM.md</a></span>
+                <span class="d">{copy.rulesSystem}</span>
+              </div>
+              <div class="row">
+                <span class="c"><i>{copy.rulesEngLabel}</i></span>
+                <span class="d">
+                  <span class="rule-files">
+                    {ruleFiles.engineering.map((item, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    ))}
+                  </span>
+                  <span class="rule-desc">{copy.rulesEng}</span>
+                </span>
+              </div>
+              <div class="row">
+                <span class="c"><i>{copy.rulesWorkLabel}</i></span>
+                <span class="d">
+                  <span class="rule-files">
+                    {ruleFiles.work.map((item, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    ))}
+                  </span>
+                  <span class="rule-desc">{copy.rulesWork}</span>
+                </span>
+              </div>
+              <div class="row">
+                <span class="c"><i>{copy.rulesSpecLabel}</i></span>
+                <span class="d">
+                  <span class="rule-files">
+                    {ruleFiles.judgment.map((item, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    ))}
+                  </span>
+                  <span class="rule-desc">{copy.rulesSpec}</span>
+                </span>
+              </div>
+              <div class="row">
+                <span class="c"><a href={`${readme}#${copy.standingId}`}>AUTHORIZATION.local.md</a></span>
+                <span class="d">{copy.rulesAuth}</span>
+              </div>
+            </div>
+          </section>
+
           <section id="workflow">
             <h2>{copy.workflow}</h2>
             <div class="flow">
@@ -164,7 +233,7 @@ const footerRows = [
               <div class="row"><span class="c"><i>AGENTS.md</i> / CLAUDE.md</span><span class="d">{copy.entryStep}</span></div>
               <div class="row"><span class="c"><a href={systemRules}>SYSTEM.md</a></span><span class="d">{copy.rulesStep}</span></div>
               <div class="row">
-                <span class="c"><a href={source + '/CODING.md'}>CODING.md</a> / <a href={source + '/GIT.md'}>GIT.md</a></span>
+                <span class="c"><a href="#rules">{copy.readLabel}</a></span>
                 <span class="d">{copy.readStep}</span>
               </div>
               <div class="row"><span class="c"><i>{copy.verifyStep}</i></span><span class="d">{copy.verificationStep}</span></div>
@@ -176,6 +245,7 @@ const footerRows = [
             <p class="body">
               <a href={repository + '/'}>GitHub</a><span class="sep" aria-hidden="true">·</span>
               <a href={`${readme}#${copy.ruleMapId}`}>{copy.ruleMap}</a><span class="sep" aria-hidden="true">·</span>
+              <a href={`${readme}#${copy.updatesId}`}>{copy.updatesMigration}</a><span class="sep" aria-hidden="true">·</span>
               <span data-github-stars>3</span> {copy.stars}<span class="sep" aria-hidden="true">·</span>
               <a href={`${source}/${translations[otherLang].readme}`} lang={otherLang}>{copy.otherReadme}</a>
             </p>

@@ -28,8 +28,31 @@ for (const { file, lang, home, other } of pages) {
     assert.match(html, /<svg [^>]*class="tm-art"/);
     assert.doesNotMatch(html, /preview-tools|rule-etching/);
 
-    for (const id of ['start', 'workflow', 'rule-flow', 'setup-panel']) {
+    for (const id of ['start', 'rules', 'workflow', 'rule-flow', 'setup-panel']) {
       assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
+    }
+
+    for (const guide of [
+      'SYSTEM.md',
+      'CODING.md',
+      'GIT.md',
+      'PERFORMANCE.md',
+      'Design.md',
+      'AWS.md',
+      'WORK.md',
+      'SUBAGENT_INSTRUCTIONS.md',
+      'T3CodeAgent.md',
+      'CONTEXTBRIDGE.md',
+      'PRINCIPLES.md',
+      'MODELSPEC.md',
+      'CUSTOMER.md',
+      'TOOLS.md',
+      'LICENSE',
+    ]) {
+      assert.ok(
+        html.includes(`https://github.com/DavidHLP/Themis/blob/main/${guide}`),
+        `${file} is missing link to ${guide}`,
+      );
     }
 
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|png|txt))"/g)];
