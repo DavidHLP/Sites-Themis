@@ -16,6 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = translations[lang];
+const projectIcon = base + 'ribbon-icon.png';
 const otherLang = lang === 'en' ? 'zh-CN' : 'en';
 const languageLinks = [
   { lang: 'zh-CN', label: '中文', name: '简体中文', href: languagePaths['zh-CN'] },
@@ -80,7 +81,7 @@ const footerRows = [
     <title>{copy.title}</title>
     <link rel="canonical" href={new URL(languagePaths[lang], Astro.site)} />
     {languageLinks.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
-    <link rel="icon" href={base + 'favicon.png'} type="image/png" />
+    <link rel="icon" href={projectIcon} type="image/png" sizes="96x96" />
     <script is:inline>
       try {
         const theme = localStorage.getItem('themis-homepage-theme');
@@ -99,6 +100,7 @@ const footerRows = [
         <header class="man-head">
           <nav class="xrefs" aria-label={copy.nav}>
             <a class="name" href={languagePaths[lang]} aria-label={copy.home} aria-current="page">
+              <img class="project-icon" src={projectIcon} width="96" height="96" alt="" />
               <span class="wordmark">THEMIS</span>
             </a>
             <div class="links">
