@@ -24,6 +24,10 @@ for (const { file, lang, home, other } of pages) {
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.ok(html.includes(`<a href="${base + other}" hreflang=`));
     assert.ok(html.includes(`<a class="name" href="${base + home}"`));
+    const favicon = html.match(/<link rel="icon" href="([^"]+)"/);
+    const projectIcon = html.match(/<img class="project-icon" src="([^"]+)"/);
+    assert.equal(favicon?.[1], `${base}ribbon-icon.png`);
+    assert.equal(projectIcon?.[1], favicon[1]);
     assert.ok(html.includes(`rel="canonical" href="${new URL(base + home, site)}"`));
     assert.match(html, /<svg [^>]*class="tm-art"/);
     assert.doesNotMatch(html, /preview-tools|rule-etching/);

@@ -110,18 +110,10 @@ a.name {
   line-height: 1;
   text-decoration: none;
 }
-a.name::before {
-  content: "";
+a.name .project-icon {
   flex: none;
   width: 1.25em;
-  aspect-ratio: 7 / 8;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: conic-gradient(
-    #e8af8c 60deg,
-    #8c4229 60deg 180deg,
-    var(--accent) 180deg 300deg,
-    #e8af8c 300deg
-  );
+  height: auto;
 }
 a.name:hover {
   color: var(--accent-strong);
