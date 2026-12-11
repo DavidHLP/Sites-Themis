@@ -38,26 +38,27 @@ for (const { file, lang, home, other } of pages) {
 
     for (const guide of [
       'SYSTEM.md',
-      'CODING.md',
-      'GIT.md',
-      'PERFORMANCE.md',
-      'Design.md',
-      'AWS.md',
-      'WORK.md',
-      'SUBAGENT_INSTRUCTIONS.md',
-      'T3CodeAgent.md',
-      'CONTEXTBRIDGE.md',
-      'PRINCIPLES.md',
-      'MODELSPEC.md',
-      'CUSTOMER.md',
-      'TOOLS.md',
+      'rules/CODING.md',
+      'rules/GIT.md',
+      'rules/PERFORMANCE.md',
+      'rules/DESIGN.md',
+      'rules/AWS.md',
+      'rules/WORK.md',
+      'rules/SUBAGENT_INSTRUCTIONS.md',
+      'rules/T3CODEAGENT.md',
+      'rules/CONTEXTBRIDGE.md',
+      'rules/PRINCIPLES.md',
+      'rules/MODELSPEC.md',
+      'rules/CUSTOMER.md',
+      'rules/TOOLS.md',
       'LICENSE',
     ]) {
       assert.ok(
-        html.includes(`https://github.com/DavidHLP/Themis/blob/main/${guide}`),
+        html.includes(`href="https://github.com/DavidHLP/Themis/blob/main/${guide}"`),
         `${file} is missing link to ${guide}`,
       );
     }
+    assert.match(html, /id="setup-verify"[^>]*data-cmd="[^"]*rules\/GIT\.md[^"]*"/);
 
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|png|txt))"/g)];
     assert.ok(assets.some(([, path]) => path.endsWith('.css')));

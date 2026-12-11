@@ -30,25 +30,26 @@ const navLinks = [
   { label: copy.updatesLink, href: updates },
   { label: copy.docsLink, href: readme, external: true },
 ];
+const ruleSource = `${source}/rules`;
 const ruleFiles = {
   engineering: [
-    { label: 'CODING.md', href: source + '/CODING.md' },
-    { label: 'GIT.md', href: source + '/GIT.md' },
-    { label: 'PERFORMANCE.md', href: source + '/PERFORMANCE.md' },
-    { label: 'Design.md', href: source + '/Design.md' },
-    { label: 'AWS.md', href: source + '/AWS.md' },
+    'CODING.md',
+    'GIT.md',
+    'PERFORMANCE.md',
+    'DESIGN.md',
+    'AWS.md',
   ],
   work: [
-    { label: 'WORK.md', href: source + '/WORK.md' },
-    { label: 'SUBAGENT_INSTRUCTIONS.md', href: source + '/SUBAGENT_INSTRUCTIONS.md' },
-    { label: 'T3CodeAgent.md', href: source + '/T3CodeAgent.md' },
-    { label: 'CONTEXTBRIDGE.md', href: source + '/CONTEXTBRIDGE.md' },
+    'WORK.md',
+    'SUBAGENT_INSTRUCTIONS.md',
+    'T3CODEAGENT.md',
+    'CONTEXTBRIDGE.md',
   ],
   judgment: [
-    { label: 'PRINCIPLES.md', href: source + '/PRINCIPLES.md' },
-    { label: 'MODELSPEC.md', href: source + '/MODELSPEC.md' },
-    { label: 'CUSTOMER.md', href: source + '/CUSTOMER.md' },
-    { label: 'TOOLS.md', href: source + '/TOOLS.md' },
+    'PRINCIPLES.md',
+    'MODELSPEC.md',
+    'CUSTOMER.md',
+    'TOOLS.md',
   ],
 };
 const footerRows = [
@@ -192,8 +193,8 @@ const footerRows = [
                 <span class="c"><i>{copy.rulesEngLabel}</i></span>
                 <span class="d">
                   <span class="rule-files">
-                    {ruleFiles.engineering.map((item, index) => (
-                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    {ruleFiles.engineering.map((file, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={`${ruleSource}/${file}`}>{file}</a></>
                     ))}
                   </span>
                   <span class="rule-desc">{copy.rulesEng}</span>
@@ -203,8 +204,8 @@ const footerRows = [
                 <span class="c"><i>{copy.rulesWorkLabel}</i></span>
                 <span class="d">
                   <span class="rule-files">
-                    {ruleFiles.work.map((item, index) => (
-                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    {ruleFiles.work.map((file, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={`${ruleSource}/${file}`}>{file}</a></>
                     ))}
                   </span>
                   <span class="rule-desc">{copy.rulesWork}</span>
@@ -214,8 +215,8 @@ const footerRows = [
                 <span class="c"><i>{copy.rulesSpecLabel}</i></span>
                 <span class="d">
                   <span class="rule-files">
-                    {ruleFiles.judgment.map((item, index) => (
-                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={item.href}>{item.label}</a></>
+                    {ruleFiles.judgment.map((file, index) => (
+                      <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={`${ruleSource}/${file}`}>{file}</a></>
                     ))}
                   </span>
                   <span class="rule-desc">{copy.rulesSpec}</span>
