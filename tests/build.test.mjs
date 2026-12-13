@@ -43,14 +43,9 @@ for (const { file, lang, home, other } of pages) {
       'rules/PERFORMANCE.md',
       'rules/DESIGN.md',
       'rules/AWS.md',
-      'rules/WORK.md',
-      'rules/SUBAGENT_INSTRUCTIONS.md',
-      'rules/T3CODEAGENT.md',
-      'rules/CONTEXTBRIDGE.md',
-      'rules/PRINCIPLES.md',
-      'rules/MODELSPEC.md',
       'rules/CUSTOMER.md',
       'rules/TOOLS.md',
+      'docs/evaluation/README.md',
       'LICENSE',
     ]) {
       assert.ok(
@@ -58,6 +53,11 @@ for (const { file, lang, home, other } of pages) {
         `${file} is missing link to ${guide}`,
       );
     }
+    const guides = html.match(/href="https:\/\/github\.com\/DavidHLP\/Themis\/blob\/main\/rules\/[^"]+"/g);
+    assert.equal(new Set(guides).size, 7, file);
+    const quickStart = lang === 'en' ? 'README.md#quick-start' : 'README.zh-CN.md#快速接入';
+    assert.ok(html.includes(quickStart), file);
+    assert.match(html, /once before acting/);
     assert.match(html, /id="setup-verify"[^>]*data-cmd="[^"]*rules\/GIT\.md[^"]*"/);
 
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|png|txt))"/g)];
