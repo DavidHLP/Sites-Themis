@@ -32,37 +32,21 @@ const navLinks = [
 ];
 const ruleSource = `${source}/rules`;
 const ruleFiles = {
-  engineering: [
-    'CODING.md',
-    'GIT.md',
-    'PERFORMANCE.md',
-    'DESIGN.md',
-    'AWS.md',
-  ],
-  work: [
-    'WORK.md',
-    'SUBAGENT_INSTRUCTIONS.md',
-    'T3CODEAGENT.md',
-    'CONTEXTBRIDGE.md',
-  ],
-  judgment: [
-    'PRINCIPLES.md',
-    'MODELSPEC.md',
-    'CUSTOMER.md',
-    'TOOLS.md',
-  ],
+  engineering: ['CODING.md', 'GIT.md'],
+  resources: ['PERFORMANCE.md', 'AWS.md'],
+  interaction: ['DESIGN.md', 'CUSTOMER.md', 'TOOLS.md'],
 };
 const footerRows = [
   { label: copy.project, links: [
     { label: copy.updatesFooter, href: updates },
     { label: copy.docs, href: readme, external: true },
-    { label: copy.loading, href: `${readme}#${copy.loadingId}` },
+    { label: copy.evaluation, href: source + '/docs/evaluation/README.md' },
     { label: copy.license, href: source + '/LICENSE' },
   ] },
   { label: copy.contribute, links: [
     { label: 'GitHub', href: repository + '/', external: true },
     { label: copy.issue, href: repository + '/issues', external: true },
-    { label: copy.contributing, href: source + '/CONTRIBUTING.md' },
+    { label: copy.methods, href: source + '/docs/evaluation/methods.md' },
     { label: copy.standing, href: `${readme}#${copy.standingId}` },
   ] },
   { label: copy.site, links: [
@@ -204,7 +188,7 @@ const footerRows = [
                 <span class="c"><i>{copy.rulesWorkLabel}</i></span>
                 <span class="d">
                   <span class="rule-files">
-                    {ruleFiles.work.map((file, index) => (
+                    {ruleFiles.resources.map((file, index) => (
                       <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={`${ruleSource}/${file}`}>{file}</a></>
                     ))}
                   </span>
@@ -215,7 +199,7 @@ const footerRows = [
                 <span class="c"><i>{copy.rulesSpecLabel}</i></span>
                 <span class="d">
                   <span class="rule-files">
-                    {ruleFiles.judgment.map((file, index) => (
+                    {ruleFiles.interaction.map((file, index) => (
                       <>{index > 0 && <><span class="sep" aria-hidden="true">·</span><wbr /></>}<a href={`${ruleSource}/${file}`}>{file}</a></>
                     ))}
                   </span>
@@ -247,7 +231,7 @@ const footerRows = [
             <h2>{copy.links}</h2>
             <p class="body">
               <a href={repository + '/'}>GitHub</a><span class="sep" aria-hidden="true">·</span>
-              <a href={`${readme}#${copy.ruleMapId}`}>{copy.ruleMap}</a><span class="sep" aria-hidden="true">·</span>
+              <a href={systemRules + '#choose-rules-by-task'}>{copy.ruleMap}</a><span class="sep" aria-hidden="true">·</span>
               <a href={`${readme}#${copy.updatesId}`}>{copy.updatesMigration}</a><span class="sep" aria-hidden="true">·</span>
               <span data-github-stars>3</span> {copy.stars}<span class="sep" aria-hidden="true">·</span>
               <a href={`${source}/${translations[otherLang].readme}`} lang={otherLang}>{copy.otherReadme}</a>
