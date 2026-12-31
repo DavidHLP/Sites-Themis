@@ -45,6 +45,7 @@ for (const { file, lang, home, other } of pages) {
       'rules/AWS.md',
       'rules/CUSTOMER.md',
       'rules/TOOLS.md',
+      'rules/SUBAGENTS.md',
       'docs/evaluation/README.md',
       'LICENSE',
     ]) {
@@ -54,7 +55,11 @@ for (const { file, lang, home, other } of pages) {
       );
     }
     const guides = html.match(/href="https:\/\/github\.com\/DavidHLP\/Themis\/blob\/main\/rules\/[^"]+"/g);
-    assert.equal(new Set(guides).size, 7, file);
+    assert.equal(new Set(guides).size, 8, file);
+    assert.match(html, lang === 'en' ? /8 task guides/ : /8 份专项规则/);
+    const personalRules = lang === 'en' ? 'README.md#personal-rules' : 'README.zh-CN.md#personal-rules';
+    assert.ok(html.includes(`href="https://github.com/DavidHLP/Themis/blob/main/${personalRules}">USER.local.md`), file);
+    assert.match(html, /id="setup-verify"[^>]*data-cmd="[^"]*USER\.local\.md[^"]*"/);
     const quickStart = lang === 'en' ? 'README.md#quick-start' : 'README.zh-CN.md#快速接入';
     assert.ok(html.includes(quickStart), file);
     assert.match(html, /once before acting/);
